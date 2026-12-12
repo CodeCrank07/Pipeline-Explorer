@@ -1,0 +1,49 @@
+{
+  "name": "fraud-detection-engine",
+  "version": "2.0.0",
+  "description": "Production-grade fraud detection engine with 6 sequential rules and early exit optimization",
+  "main": "fraud-engine.js",
+  "scripts": {
+    "start": "node kafka-consumer.js",
+    "test": "node test-transactions.js",
+    "test:load": "node load-test.js",
+    "dev": "nodemon kafka-consumer.js",
+    "check-schema": "psql -h localhost -U postgres -d fraud_db -f database-schema.sql",
+    "seed": "node scripts/seed-data.js",
+    "monitor": "watch -n 1 'psql -h localhost -U postgres -d fraud_db -c \"SELECT COUNT(*) as txns_processed, ROUND(AVG(total_execution_ms), 2) as avg_latency_ms, ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY total_execution_ms), 2) as p95_latency_ms FROM pipeline_executions WHERE execution_timestamp > NOW() - INTERVAL 1 minute\"'",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.11.3",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0",
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "fraud-detection",
+    "financial-transactions",
+    "machine-learning",
+    "kafka",
+    "postgresql",
+    "risk-scoring"
+  ],
+  "author": "Fraud Detection Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourcompany/fraud-detection-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourcompany/fraud-detection-engine/issues"
+  },
+  "homepage": "https://github.com/yourcompany/fraud-detection-engine#readme"
+}

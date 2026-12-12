@@ -1,0 +1,742 @@
+
+<style>
+
+:root {
+  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7f8fa;
+  --color-background-tertiary: #f1f3f6;
+  --color-border-primary: #aeb6c2;
+  --color-border-secondary: #d5dae1;
+  --color-border-tertiary: #e7eaf0;
+  --color-text-primary: #202633;
+  --color-text-secondary: #687386;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);min-height:100vh}
+.app{display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:28px;height:28px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:14px;height:14px;fill:white}
+.logo-text{font-size:14px;font-weight:500;color:var(--color-text-primary);letter-spacing:-0.3px}
+.logo-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.btn{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 14px;font-size:13px;color:var(--color-text-primary);cursor:pointer;font-family:var(--font-sans)}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-danger{background:#E24B4A;border-color:#E24B4A;color:white;font-weight:500}
+.btn-danger:hover{background:#A32D2D;border-color:#A32D2D}
+.main{display:flex;flex:1;overflow:hidden}
+.sidebar{width:200px;min-width:200px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:16px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 20px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s}
+.nav-item:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.nav-item.active{color:var(--color-text-primary);background:var(--color-background-secondary);font-weight:500}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary)}
+.nav-dot.red{background:#E24B4A}
+.nav-dot.amber{background:#EF9F27}
+.nav-dot.green{background:#639922}
+.nav-dot.blue{background:#378ADD}
+.content{flex:1;overflow-y:auto;padding:24px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.metric-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.metric-value{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.metric-sub{font-size:11px;color:var(--color-text-secondary);margin-top:4px}
+.metric-value.red{color:#E24B4A}
+.metric-value.amber{color:#BA7517}
+.metric-value.green{color:#3B6D11}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.panel-header{padding:14px 20px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:12px}
+.panel-title{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1}
+.search-wrap{position:relative;flex:1;max-width:280px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;opacity:0.4;pointer-events:none}
+.search-input{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 10px 6px 30px;font-size:12px;color:var(--color-text-primary);background:var(--color-background-secondary);font-family:var(--font-sans);outline:none}
+.search-input:focus{border-color:var(--color-border-primary)}
+.filter-select{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-primary);font-family:var(--font-sans);cursor:pointer;outline:none}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;padding:10px 20px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap}
+td{padding:12px 20px;font-size:13px;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.txn-row{cursor:pointer;transition:background 0.1s}
+tr.txn-row:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;white-space:nowrap}
+.badge-clear{background:#EAF3DE;color:#27500A}
+.badge-review{background:#FAEEDA;color:#633806}
+.badge-block{background:#FCEBEB;color:#791F1F}
+.badge-pending{background:#E6F1FB;color:#0C447C}
+.score-bar{display:flex;align-items:center;gap:8px}
+.score-track{flex:1;height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden}
+.score-fill{height:100%;border-radius:2px;transition:width 0.3s}
+.score-val{font-size:11px;color:var(--color-text-secondary);min-width:28px;text-align:right}
+.early-tag{font-size:10px;color:#BA7517;background:#FAEEDA;padding:1px 6px;border-radius:4px;margin-left:6px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:flex-start;justify-content:flex-end}
+.modal{background:var(--color-background-primary);width:440px;height:100vh;overflow-y:auto;border-left:0.5px solid var(--color-border-tertiary);animation:slideIn 0.2s ease}
+@keyframes slideIn{from{transform:translateX(440px)}to{transform:translateX(0)}}
+.modal-header{padding:20px 24px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--color-background-primary);z-index:1}
+.modal-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:18px;line-height:1;padding:2px 6px}
+.modal-close:hover{color:var(--color-text-primary)}
+.modal-body{padding:20px 24px}
+.detail-section{margin-bottom:24px}
+.detail-section-title{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px}
+.detail-key{color:var(--color-text-secondary)}
+.detail-val{color:var(--color-text-primary);font-weight:500;text-align:right;max-width:60%}
+.rule-list{display:flex;flex-direction:column;gap:8px}
+.rule-item{padding:10px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.rule-item.triggered{border-color:#F7C1C1;background:#FCEBEB}
+.rule-item.clear{border-color:#C0DD97;background:#EAF3DE}
+.rule-item.skipped{border-color:var(--color-border-tertiary);background:var(--color-background-secondary);opacity:0.6}
+.rule-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.rule-icon.t{background:#F7C1C1;color:#791F1F}
+.rule-icon.c{background:#C0DD97;color:#27500A}
+.rule-icon.s{background:var(--color-border-tertiary);color:var(--color-text-secondary)}
+.rule-name{font-size:12px;font-weight:500;flex:1}
+.rule-signal{font-size:11px;color:var(--color-text-secondary)}
+.rule-latency{font-size:10px;color:var(--color-text-secondary);margin-left:auto}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.breakdown-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.breakdown-key{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px}
+.breakdown-val{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.verdict-banner{border-radius:var(--border-radius-md);padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.verdict-banner.approve{background:#EAF3DE;border:0.5px solid #C0DD97}
+.verdict-banner.review{background:#FAEEDA;border:0.5px solid #FAC775}
+.verdict-banner.block{background:#FCEBEB;border:0.5px solid #F7C1C1}
+.verdict-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.verdict-icon.approve{background:#C0DD97;color:#27500A}
+.verdict-icon.review{background:#FAC775;color:#633806}
+.verdict-icon.block{background:#F7C1C1;color:#791F1F}
+.verdict-text{flex:1}
+.verdict-main{font-size:14px;font-weight:500}
+.verdict-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.form-grid{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.4px}
+.form-input{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);font-family:var(--font-sans);outline:none;width:100%}
+.form-input:focus{border-color:var(--color-border-primary)}
+.form-input::placeholder{color:var(--color-text-secondary);opacity:0.6}
+.form-actions{display:flex;gap:8px;margin-top:8px}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:0.5px solid var(--color-border-tertiary)}
+.page-info{font-size:12px;color:var(--color-text-secondary)}
+.page-btns{display:flex;gap:6px}
+.page-btn{border:0.5px solid var(--color-border-secondary);background:transparent;border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)}
+.page-btn:hover{background:var(--color-background-secondary)}
+.page-btn:disabled{opacity:0.4;cursor:default}
+.empty{text-align:center;padding:40px;color:var(--color-text-secondary);font-size:13px}
+
+@media (max-width: 900px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar { width: 170px; min-width: 170px; }
+  .content { padding: 16px; }
+  th, td { padding-left: 10px; padding-right: 10px; }
+}
+@media (max-width: 640px) {
+  .main { flex-direction: column; }
+  .sidebar { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; padding: 8px; }
+  .nav-item { padding: 8px 10px; }
+  .content { padding: 10px; overflow-x: auto; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .panel { min-width: 680px; }
+  .modal { width: 100%; }
+}
+
+
+
+/* ===== Premium Fraud Observatory theme ===== */
+:root {
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+  --color-background-primary: #111b2e;
+  --color-background-secondary: #17243a;
+  --color-background-tertiary: #0b1322;
+  --color-border-primary: #42536d;
+  --color-border-secondary: #2b3b53;
+  --color-border-tertiary: #22324a;
+  --color-text-primary: #e8eef8;
+  --color-text-secondary: #94a6bf;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+}
+* { box-sizing: border-box; }
+html { background: #0b1322; }
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse at 75% -15%, rgba(38, 111, 190, .20), transparent 42%),
+    linear-gradient(145deg, #0b1322 0%, #101b2d 55%, #0c1728 100%);
+  color: #e8eef8;
+}
+.app { max-width: 1600px; margin: 0 auto; min-height: 100vh; }
+.topbar {
+  height: 68px; padding: 0 32px;
+  background: rgba(13, 24, 41, .88);
+  border-bottom: 1px solid #263750;
+  backdrop-filter: blur(16px);
+}
+.logo-icon {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: linear-gradient(135deg, #fb555d, #b72f55);
+  box-shadow: 0 8px 24px rgba(226,75,74,.24);
+}
+.logo-icon svg { width: 18px; height: 18px; }
+.logo-text { color: #f2f6fc; font-size: 15px; font-weight: 700; letter-spacing: -.35px; }
+.logo-sub { color: #8ea2bd; font-size: 11px; letter-spacing: .25px; }
+.main { min-height: calc(100vh - 68px); }
+.sidebar {
+  width: 226px; min-width: 226px; padding: 24px 14px;
+  background: rgba(13, 24, 41, .72);
+  border-right: 1px solid #263750;
+}
+.sidebar::before {
+  content: "WORKSPACE"; display: block; padding: 0 12px 12px;
+  color: #637995; font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+}
+.nav-item {
+  border-radius: 9px; margin: 3px 0; padding: 11px 12px;
+  color: #91a4bf; font-size: 13px; gap: 12px;
+}
+.nav-item:hover { background: #1a2b44; color: #f3f7ff; }
+.nav-item.active {
+  color: #f5f8ff; background: linear-gradient(90deg, rgba(225,72,83,.19), rgba(225,72,83,.06));
+  box-shadow: inset 3px 0 #f05b64; font-weight: 650;
+}
+.nav-dot { width: 7px; height: 7px; }
+.content { padding: 30px 34px 40px; }
+.content::before {
+  content: "REAL-TIME RISK INTELLIGENCE";
+  display: block; color: #6f89aa; font-size: 10px; font-weight: 800;
+  letter-spacing: 1.8px; margin: 0 0 18px 2px;
+}
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.metric {
+  position: relative; overflow: hidden; min-height: 112px;
+  padding: 20px 21px; border: 1px solid #2b3d57; border-radius: 15px;
+  background: linear-gradient(145deg, rgba(26,42,65,.98), rgba(17,29,48,.98));
+  box-shadow: 0 12px 30px rgba(0,0,0,.13);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.metric:hover { transform: translateY(-3px); border-color: #496384; }
+.metric::after {
+  content: ""; position: absolute; width: 100px; height: 100px; right: -35px; top: -42px;
+  border-radius: 50%; background: rgba(68,139,220,.09); filter: blur(2px);
+}
+.metric-label { color: #91a5c0; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.metric-value { color: #f3f7ff; font-size: 29px; font-weight: 750; letter-spacing: -1px; line-height: 1.2; }
+.metric-sub { color: #7188a7; font-size: 11px; margin-top: 7px; }
+.metric-value.red { color: #ff737b; }
+.metric-value.amber { color: #f5bd61; }
+.metric-value.green { color: #69d6a0; }
+.panel {
+  border: 1px solid #2a3c56; border-radius: 16px;
+  background: rgba(17, 29, 48, .94); box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+.panel-header { padding: 19px 22px; border-bottom: 1px solid #263750; gap: 12px; flex-wrap: wrap; }
+.panel-title { color: #eef4ff; font-size: 14px; font-weight: 700; }
+.search-input, .filter-select, .form-input {
+  color: #e8eef8; background: #0e1a2c; border: 1px solid #30445f; border-radius: 9px;
+}
+.search-input::placeholder, .form-input::placeholder { color: #6f83a0; }
+.search-input:focus, .filter-select:focus, .form-input:focus { border-color: #5798e8; box-shadow: 0 0 0 3px rgba(87,152,232,.13); }
+.filter-select { color: #c4d1e2; }
+th {
+  color: #7890ae; background: #142238; border-bottom: 1px solid #2a3d58;
+  font-size: 10px; letter-spacing: 1px; padding-top: 13px; padding-bottom: 13px;
+}
+td { color: #dce6f4; border-bottom: 1px solid #1f3048; padding-top: 14px; padding-bottom: 14px; }
+tr.txn-row:hover td { background: #1a2c45; }
+.badge { padding: 5px 10px; font-size: 10px; letter-spacing: .2px; }
+.badge-clear { background: rgba(57,185,127,.15); color: #76e0ad; border: 1px solid rgba(57,185,127,.25); }
+.badge-review { background: rgba(236,171,67,.15); color: #ffd080; border: 1px solid rgba(236,171,67,.25); }
+.badge-block { background: rgba(239,88,98,.15); color: #ff9298; border: 1px solid rgba(239,88,98,.25); }
+.badge-pending { background: rgba(73,151,235,.15); color: #8bc3ff; border: 1px solid rgba(73,151,235,.25); }
+.score-track { background: #2a3b53; height: 5px; }
+.score-val { color: #a8bad1; }
+.btn {
+  color: #dce7f5; border: 1px solid #354a66; border-radius: 9px;
+  padding: 8px 14px; font-weight: 600; transition: all .18s ease;
+}
+.btn:hover { background: #20334e; border-color: #57708f; }
+.btn-danger {
+  background: linear-gradient(135deg, #f05b64, #d43d58);
+  border: 1px solid #f05b64; color: white; box-shadow: 0 7px 18px rgba(220,65,83,.2);
+}
+.btn-danger:hover { background: linear-gradient(135deg, #ff7078, #e44a63); border-color: #ff7078; }
+.pagination { border-top: 1px solid #263750; }
+.page-info { color: #8499b5; }
+.page-btn { color: #c9d6e7; border-color: #354a66; border-radius: 8px; padding: 7px 12px; }
+.page-btn:hover { background: #20334e; }
+.empty { color: #8fa3bf; }
+.modal-bg { background: rgba(2,8,18,.72); backdrop-filter: blur(5px); }
+.modal { background: #111d30; border-left: 1px solid #30445f; box-shadow: -20px 0 60px rgba(0,0,0,.3); }
+.modal-header { background: #111d30; border-bottom: 1px solid #2a3c56; }
+.modal-title { color: #f1f6ff; font-weight: 700; }
+.modal-close { color: #a4b6cd; }
+.detail-section-title { color: #8198b6; border-bottom-color: #2b3d57; letter-spacing: 1px; }
+.detail-key, .rule-signal, .breakdown-key { color: #8da2bd; }
+.detail-val, .rule-name, .breakdown-val { color: #e5edf8; }
+.rule-item { border-color: #2d405b; background: #17263d; }
+.rule-item.triggered { border-color: #80424c; background: rgba(174,55,67,.15); }
+.rule-item.clear { border-color: #326b59; background: rgba(47,139,101,.13); }
+.rule-item.skipped { border-color: #2d405b; background: #15243a; }
+.breakdown-item { background: #17263d; }
+.verdict-banner.approve { background: rgba(47,139,101,.15); border-color: #326b59; }
+.verdict-banner.review { background: rgba(190,132,42,.15); border-color: #80602f; }
+.verdict-banner.block { background: rgba(174,55,67,.15); border-color: #80424c; }
+.form-label { color: #8da2bd; }
+.form-actions { padding-top: 4px; }
+@media (max-width: 900px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar { width: 185px; min-width: 185px; }
+  .content { padding: 22px 18px; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 0 15px; }
+  .main { flex-direction: column; }
+  .sidebar { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; padding: 8px; }
+  .sidebar::before { display: none; }
+  .nav-item { padding: 8px 10px; }
+  .content { padding: 16px 10px; overflow-x: auto; }
+  .metrics { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .metric { padding: 14px; min-height: 95px; }
+  .metric-value { font-size: 23px; }
+  .panel { min-width: 680px; }
+  .modal { width: 100%; }
+}
+
+</style>
+
+<h2 class="sr-only">Fraud Detection Observatory — transaction monitoring dashboard with rule-based scoring pipeline</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 14 14"><path d="M7 1L1 4v6l6 3 6-3V4L7 1zm0 2l4 2-4 2-4-2 4-2zm-4 4.27l4 2 4-2V9.73l-4 2-4-2V7.27z"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">Fraud Observatory</div>
+        <div class="logo-sub">Detection Engine v2.0</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="live-badge" class="badge badge-clear" style="gap:5px">
+        <span style="width:6px;height:6px;border-radius:50%;background:#639922;display:inline-block"></span>
+        Live
+      </span>
+      <button class="btn btn-danger" onclick="openNewTxn()">+ New Transaction</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="nav-item active"><span class="nav-dot red"></span> Transactions</div>
+      <div class="nav-item"><span class="nav-dot"></span> Blocked</div>
+      <div class="nav-item"><span class="nav-dot amber"></span> Under Review</div>
+      <div class="nav-item"><span class="nav-dot green"></span> Approved</div>
+      <div class="nav-item" style="margin-top:12px"><span class="nav-dot blue"></span> Pipeline Stats</div>
+      <div class="nav-item"><span class="nav-dot"></span> Audit Trail</div>
+      <div class="nav-item"><span class="nav-dot"></span> Rule Config</div>
+    </div>
+
+    <div class="content">
+      <div class="metrics" id="metrics-row"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">All Transactions</div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 001.415-1.414l-3.85-3.85a1.007 1.007 0 00-.115-.1zM12 6.5a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg>
+            <input class="search-input" id="search" placeholder="Search merchant, user, txn ID…" oninput="applyFilters()">
+          </div>
+          <select class="filter-select" id="status-filter" onchange="applyFilters()">
+            <option value="">All verdicts</option>
+            <option value="APPROVE">Approve</option>
+            <option value="REVIEW">Review</option>
+            <option value="BLOCK">Block</option>
+          </select>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:130px">Txn ID</th>
+              <th style="width:90px">Amount</th>
+              <th style="width:150px">Merchant</th>
+              <th style="width:100px">Category</th>
+              <th style="width:120px">Risk Score</th>
+              <th style="width:90px">Verdict</th>
+              <th style="width:130px">Time</th>
+            </tr>
+          </thead>
+          <tbody id="txn-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty" style="display:none">No transactions match your filters.</div>
+        <div class="pagination" id="pagination">
+          <span class="page-info" id="page-info"></span>
+          <div class="page-btns">
+            <button class="page-btn" id="prev-btn" onclick="changePage(-1)" disabled>Previous</button>
+            <button class="page-btn" id="next-btn" onclick="changePage(1)">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bg" class="modal-bg" style="display:none" onclick="handleModalBgClick(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const MERCHANTS = ['Swiggy','Amazon Pay','PhonePe','Zomato','Flipkart','BigBasket','IRCTC','Myntra','Ola Cabs','BookMyShow','HDFC NetBanking','Paytm Mall','Meesho','Urban Company','Nykaa'];
+const CATS = ['Food & Dining','E-Commerce','Transport','Entertainment','Finance','Grocery','Travel','Fashion','Home Services','Health'];
+const USERS = ['user_123','user_124','user_125','user_126','user_127','user_128','user_129','user_130'];
+const CARDS = ['card_456','card_hc','card_velocity','card_travel','card_network','card_device'];
+const DEVICES = ['device_789','device_888','device_123','device_444','device_555','device_666'];
+
+const RULE_NAMES = ['Velocity Check','Amount Deviation','Geolocation Anomaly','Device Fingerprint','Network Graph Check'];
+const RULE_LATENCIES = ['1.2ms','0.8ms','8.1ms','0.5ms','20.3ms'];
+
+let allTxns = [];
+let filtered = [];
+let page = 0;
+const PER_PAGE = 8;
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function randFloat(a,b){ return +(Math.random()*(b-a)+a).toFixed(2); }
+
+function genTxn(id, overrides={}){
+  const verdict = overrides.verdict || rand(['APPROVE','APPROVE','APPROVE','REVIEW','REVIEW','BLOCK']);
+  const score = verdict==='APPROVE' ? randFloat(0,28) : verdict==='REVIEW' ? randFloat(30,69) : randFloat(70,100);
+  const earlyExit = verdict==='BLOCK' && Math.random()>0.5;
+  const rules = RULE_NAMES.map((name,i)=>{
+    const skipped = earlyExit && i>=2;
+    const triggered = skipped ? null : (verdict==='APPROVE' ? Math.random()<0.1 : verdict==='REVIEW' ? Math.random()<0.4 : Math.random()<0.75);
+    return {rule:i+1, name, triggered, skipped, latency: skipped ? null : RULE_LATENCIES[i], signal: skipped ? 0 : (triggered ? [0.80,0.75,0.85,0.70,0.90][i] : 0)};
+  });
+  const minsAgo = randInt(1,600);
+  return {
+    id: `txn_${id.toString().padStart(3,'0')}_${Math.random().toString(36).substr(2,6)}`,
+    user_id: rand(USERS),
+    card_id: rand(CARDS),
+    device_id: rand(DEVICES),
+    amount: randFloat(50, 48000),
+    currency: 'INR',
+    merchant: rand(MERCHANTS),
+    category: rand(CATS),
+    verdict,
+    score: +score.toFixed(2),
+    earlyExit,
+    rules,
+    timestamp: new Date(Date.now() - minsAgo*60*1000),
+    ...overrides
+  };
+}
+
+function initData(){
+  allTxns = [];
+  for(let i=1;i<=42;i++) allTxns.push(genTxn(i));
+  allTxns.sort((a,b)=>b.timestamp-a.timestamp);
+  applyFilters();
+  renderMetrics();
+}
+
+function renderMetrics(){
+  const blocked = allTxns.filter(t=>t.verdict==='BLOCK').length;
+  const review = allTxns.filter(t=>t.verdict==='REVIEW').length;
+  const approved = allTxns.filter(t=>t.verdict==='APPROVE').length;
+  const avgScore = (allTxns.reduce((s,t)=>s+t.score,0)/allTxns.length).toFixed(1);
+  document.getElementById('metrics-row').innerHTML = `
+    <div class="metric"><div class="metric-label">Total Transactions</div><div class="metric-value">${allTxns.length}</div><div class="metric-sub">All time</div></div>
+    <div class="metric"><div class="metric-label">Blocked</div><div class="metric-value red">${blocked}</div><div class="metric-sub">${(blocked/allTxns.length*100).toFixed(1)}% block rate</div></div>
+    <div class="metric"><div class="metric-label">Under Review</div><div class="metric-value amber">${review}</div><div class="metric-sub">${(review/allTxns.length*100).toFixed(1)}% review rate</div></div>
+    <div class="metric"><div class="metric-label">Avg Risk Score</div><div class="metric-value">${avgScore}</div><div class="metric-sub">out of 100</div></div>
+  `;
+}
+
+function applyFilters(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const v = document.getElementById('status-filter').value;
+  filtered = allTxns.filter(t=>{
+    const matchQ = !q || t.id.includes(q) || t.merchant.toLowerCase().includes(q) || t.user_id.includes(q) || t.category.toLowerCase().includes(q);
+    const matchV = !v || t.verdict===v;
+    return matchQ && matchV;
+  });
+  page = 0;
+  renderTable();
+}
+
+window.applyFilters = applyFilters;
+
+function renderTable(){
+  const tbody = document.getElementById('txn-tbody');
+  const empty = document.getElementById('empty-state');
+  const start = page*PER_PAGE;
+  const slice = filtered.slice(start, start+PER_PAGE);
+  if(!slice.length){ tbody.innerHTML=''; empty.style.display='block'; }
+  else { empty.style.display='none'; }
+
+  tbody.innerHTML = slice.map(t=>`
+    <tr class="txn-row" onclick="openDetail('${t.id}')">
+      <td style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary)">${t.id.substr(0,14)}…</td>
+      <td style="font-weight:500">₹${t.amount.toLocaleString('en-IN')}</td>
+      <td>${t.merchant}</td>
+      <td style="color:var(--color-text-secondary);font-size:12px">${t.category}</td>
+      <td>
+        <div class="score-bar">
+          <div class="score-track"><div class="score-fill" style="width:${t.score}%;background:${t.score>=70?'#E24B4A':t.score>=30?'#EF9F27':'#639922'}"></div></div>
+          <span class="score-val">${t.score}</span>
+        </div>
+      </td>
+      <td>${verdictBadge(t.verdict)}${t.earlyExit?'<span class="early-tag">⚡</span>':''}</td>
+      <td style="font-size:12px;color:var(--color-text-secondary)">${timeAgo(t.timestamp)}</td>
+    </tr>
+  `).join('');
+
+  const total = filtered.length;
+  const pages = Math.ceil(total/PER_PAGE);
+  document.getElementById('page-info').textContent = `${start+1}–${Math.min(start+PER_PAGE,total)} of ${total}`;
+  document.getElementById('prev-btn').disabled = page===0;
+  document.getElementById('next-btn').disabled = page>=pages-1;
+}
+
+function verdictBadge(v){
+  const map = {APPROVE:'badge-clear',REVIEW:'badge-review',BLOCK:'badge-block'};
+  const labels = {APPROVE:'Clear',REVIEW:'Review',BLOCK:'Block'};
+  return `<span class="badge ${map[v]}">${labels[v]}</span>`;
+}
+
+function verdictClass(v){ return {APPROVE:'approve',REVIEW:'review',BLOCK:'block'}[v]; }
+function verdictIcon(v){ return {APPROVE:'✓',REVIEW:'!',BLOCK:'✕'}[v]; }
+function verdictAction(v){ return {APPROVE:'Auto-approve — charge card immediately',REVIEW:'Hold payment, notify fraud analyst',BLOCK:'Decline transaction, log fraud alert'}[v]; }
+
+function timeAgo(d){
+  const diff = Math.floor((Date.now()-d)/1000);
+  if(diff<60) return `${diff}s ago`;
+  if(diff<3600) return `${Math.floor(diff/60)}m ago`;
+  if(diff<86400) return `${Math.floor(diff/3600)}h ago`;
+  return `${Math.floor(diff/86400)}d ago`;
+}
+
+function changePage(dir){
+  page+=dir;
+  renderTable();
+}
+
+function handleModalBgClick(e){
+  if(e.target===document.getElementById('modal-bg')) closeModal();
+}
+function closeModal(){ document.getElementById('modal-bg').style.display='none'; }
+
+function openDetail(id){
+  const t = allTxns.find(x=>x.id===id);
+  if(!t) return;
+  const vc = verdictClass(t.verdict);
+  const html = `
+    <div class="modal-header">
+      <div class="modal-title">Transaction Detail</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="verdict-banner ${vc}">
+        <div class="verdict-icon ${vc}">${verdictIcon(t.verdict)}</div>
+        <div class="verdict-text">
+          <div class="verdict-main" style="color:${vc==='approve'?'#27500A':vc==='review'?'#633806':'#791F1F'}">${t.verdict} — Score ${t.score}/100</div>
+          <div class="verdict-sub">${verdictAction(t.verdict)}</div>
+        </div>
+      </div>
+      ${t.earlyExit?`<div style="background:#FAEEDA;border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#633806;margin-bottom:16px">⚡ Early exit — Rules 1 &amp; 2 both triggered. Rules 3–5 skipped to save latency.</div>`:''}
+
+      <div class="detail-section">
+        <div class="detail-section-title">Transaction</div>
+        <div class="detail-row"><span class="detail-key">ID</span><span class="detail-val" style="font-family:var(--font-mono);font-size:11px">${t.id}</span></div>
+        <div class="detail-row"><span class="detail-key">Amount</span><span class="detail-val">₹${t.amount.toLocaleString('en-IN')} ${t.currency}</span></div>
+        <div class="detail-row"><span class="detail-key">Merchant</span><span class="detail-val">${t.merchant}</span></div>
+        <div class="detail-row"><span class="detail-key">Category</span><span class="detail-val">${t.category}</span></div>
+        <div class="detail-row"><span class="detail-key">Time</span><span class="detail-val">${t.timestamp.toLocaleString('en-IN')}</span></div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-title">Context</div>
+        <div class="detail-row"><span class="detail-key">User</span><span class="detail-val" style="font-family:var(--font-mono);font-size:11px">${t.user_id}</span></div>
+        <div class="detail-row"><span class="detail-key">Card</span><span class="detail-val" style="font-family:var(--font-mono);font-size:11px">${t.card_id}</span></div>
+        <div class="detail-row"><span class="detail-key">Device</span><span class="detail-val" style="font-family:var(--font-mono);font-size:11px">${t.device_id}</span></div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-title">Rule Pipeline</div>
+        <div class="rule-list">
+          ${t.rules.map(r=>{
+            const cls = r.skipped ? 'skipped' : r.triggered ? 'triggered' : 'clear';
+            const icls = r.skipped ? 's' : r.triggered ? 't' : 'c';
+            const label = r.skipped ? '⊘' : r.triggered ? '!' : '✓';
+            return `<div class="rule-item ${cls}">
+              <div class="rule-icon ${icls}">${label}</div>
+              <div>
+                <div class="rule-name">Rule ${r.rule}: ${r.name}</div>
+                <div class="rule-signal">Signal: ${r.signal.toFixed(2)}</div>
+              </div>
+              <div class="rule-latency">${r.latency||'—'}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-title">Score Breakdown</div>
+        <div class="breakdown-grid">
+          ${t.rules.map(r=>`
+            <div class="breakdown-item">
+              <div class="breakdown-key">Rule ${r.rule} contribution</div>
+              <div class="breakdown-val">${r.skipped?'—':(r.signal*[0.25,0.25,0.20,0.15,0.15][r.rule-1]*100).toFixed(2)+'%'}</div>
+            </div>
+          `).join('')}
+          <div class="breakdown-item" style="grid-column:1/-1;border:0.5px solid var(--color-border-secondary)">
+            <div class="breakdown-key">Final risk score</div>
+            <div class="breakdown-val" style="font-size:18px">${t.score} / 100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal-bg').style.display = 'flex';
+}
+
+function openNewTxn(){
+  const html = `
+    <div class="modal-header">
+      <div class="modal-title">Insert Transaction</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">
+        This transaction will be evaluated against all 5 fraud rules sequentially. If Rules 1 &amp; 2 both trigger, early exit fires and rules 3–5 are skipped.
+      </p>
+      <div class="form-grid" id="new-txn-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">User ID</label>
+            <input class="form-input" id="f-user" placeholder="user_123" value="${rand(USERS)}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Card ID</label>
+            <input class="form-input" id="f-card" placeholder="card_456" value="${rand(CARDS)}">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Amount (₹)</label>
+            <input class="form-input" id="f-amount" type="number" placeholder="1500" value="${randInt(100,45000)}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Currency</label>
+            <select class="form-input" id="f-currency"><option>INR</option><option>USD</option><option>EUR</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Merchant</label>
+            <input class="form-input" id="f-merchant" placeholder="Merchant name" value="${rand(MERCHANTS)}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="f-category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Latitude</label>
+            <input class="form-input" id="f-lat" placeholder="28.6139" value="28.6139">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Longitude</label>
+            <input class="form-input" id="f-lon" placeholder="77.2090" value="77.2090">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Device ID</label>
+          <input class="form-input" id="f-device" placeholder="device_789" value="${rand(DEVICES)}">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Verdict (override)</label>
+            <select class="form-input" id="f-verdict">
+              <option value="">Auto (engine decides)</option>
+              <option value="APPROVE">APPROVE</option>
+              <option value="REVIEW">REVIEW</option>
+              <option value="BLOCK">BLOCK</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input class="form-input" id="f-desc" placeholder="Optional note">
+          </div>
+        </div>
+        <div id="form-error" style="display:none;color:#A32D2D;font-size:12px;background:#FCEBEB;border-radius:var(--border-radius-md);padding:8px 12px"></div>
+        <div class="form-actions">
+          <button class="btn btn-danger" onclick="submitTxn()">Run through engine →</button>
+          <button class="btn" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal-bg').style.display = 'flex';
+}
+
+function submitTxn(){
+  const amount = parseFloat(document.getElementById('f-amount').value);
+  const merchant = document.getElementById('f-merchant').value.trim();
+  const errEl = document.getElementById('form-error');
+
+  if(!merchant || isNaN(amount) || amount<=0){
+    errEl.style.display='block';
+    errEl.textContent = 'Please enter a valid merchant name and amount.';
+    return;
+  }
+  errEl.style.display='none';
+
+  const verdictOverride = document.getElementById('f-verdict').value;
+  const overrides = {};
+  if(verdictOverride) overrides.verdict = verdictOverride;
+  overrides.merchant = merchant;
+  overrides.category = document.getElementById('f-category').value;
+  overrides.amount = amount;
+  overrides.user_id = document.getElementById('f-user').value||rand(USERS);
+  overrides.card_id = document.getElementById('f-card').value||rand(CARDS);
+  overrides.device_id = document.getElementById('f-device').value||rand(DEVICES);
+
+  const newT = genTxn(allTxns.length+1, overrides);
+  newT.timestamp = new Date();
+  allTxns.unshift(newT);
+
+  applyFilters();
+  renderMetrics();
+  closeModal();
+  setTimeout(()=>openDetail(newT.id), 80);
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// Expose every function used by inline HTML onclick/oninput/onchange handlers.
+// This keeps the controls working even when the page is opened in different
+// local preview environments.
+Object.assign(window, {
+  applyFilters,
+  changePage,
+  openNewTxn,
+  submitTxn,
+  openDetail,
+  closeModal,
+  handleModalBgClick
+});
+
+initData();
+</script>
